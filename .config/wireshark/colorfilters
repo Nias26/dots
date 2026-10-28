@@ -1,75 +1,10 @@
-// This file was created by Wireshark. Edit with care.
-[
-  {
-    "QUIC Protocol": {
-      "filter": "quic",
-      "foreground": "#32c6d3",
-      "background": "#191919",
-      "enabled": true
-    }
-  },
-  {
-    "ARP Protocol": {
-      "filter": "arp",
-      "foreground": "#ff7221",
-      "background": "#191919",
-      "enabled": true
-    }
-  },
-  {
-    "TCP Reset or Bad Checksum": {
-      "filter": "tcp.connection.rst || tcp.checksum.status == 0",
-      "foreground": "#ff5555",
-      "background": "#72151b",
-      "enabled": true
-    }
-  },
-  {
-    "TCP Retransmissions": {
-      "filter": "tcp.analysis.retransmission",
-      "foreground": "#ffb86c",
-      "background": "#3d2314",
-      "enabled": true
-    }
-  },
-  {
-    "TCP SYN (Handshake)": {
-      "filter": "tcp.connection.syn",
-      "foreground": "#8be9ff",
-      "background": "#0a2e36",
-      "enabled": true
-    }
-  },
-  {
-    "TCP FIN (Teardown)": {
-      "filter": "tcp.connection.fin",
-      "foreground": "#ff79c6",
-      "background": "#2a1a30",
-      "enabled": true
-    }
-  },
-  {
-    "Web Traffic (HTTP/TLS)": {
-      "filter": "http || tls || ssl",
-      "foreground": "#f0f0f0",
-      "background": "#0d2b44",
-      "enabled": true
-    }
-  },
-  {
-    "DNS & Resolution": {
-      "filter": "dns || mdns",
-      "foreground": "#50fa7b",
-      "background": "#1e222a",
-      "enabled": true
-    }
-  },
-  {
-    "ICMP / Diagnostics": {
-      "filter": "icmp || icmpv6",
-      "foreground": "#f1fa8c",
-      "background": "#282a1b",
-      "enabled": true
-    }
-  }
-]
+# This file was created by Wireshark. Edit with care.
+@QUIC Protocol@quic@[6425,6425,6425][12850,50886,54227]
+@ARP Protocol@arp@[6425,6425,6425][65535,29298,8481]
+@TCP Reset or Bad Checksum@tcp.connection.rst || tcp.checksum.status == 0@[29298,5397,6939][65535,21845,21845]
+@TCP Retransmissions@tcp.analysis.retransmission@[15677,8995,5140][65535,47288,27756]
+@TCP SYN (Handshake)@tcp.connection.syn@[2570,11822,13878][35723,59881,65535]
+@TCP FIN (Teardown)@tcp.connection.fin@[10794,6682,12336][65535,31097,50886]
+@Web Traffic (HTTP/TLS)@http || tls || ssl@[3341,11051,17476][61680,61680,61680]
+@DNS & Resolution@dns || mdns@[7710,8738,10794][20560,64250,31611]
+@ICMP / Diagnostics@icmp || icmpv6@[10280,10794,6939][61937,64250,35980]
