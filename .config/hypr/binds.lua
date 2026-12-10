@@ -29,6 +29,35 @@ hl.bind(
 hl.bind("PRINT", hl.dsp.exec_cmd("rishot"))
 hl.bind("F11", hl.dsp.window.fullscreen())
 
+-- Toggle animations/blur/etc
+local game_mode = false
+hl.bind("SUPER + F1", function ()
+  if game_mode then
+    hl.dispatch(hl.dsp.reload_config())
+    return
+  end
+
+  hl.config({
+    general = {
+      gaps_in = 0,
+      gaps_out = 0,
+      border_size = 0,
+    },
+
+    animations = {
+      enabled = false,
+    },
+
+    decoration = {
+      shadow = { enabled = false },
+      blur = { enabled = false },
+      rounding = 0,
+    }
+  })
+
+  game_mode = true
+end)
+
 -- Window movement/management
 hl.bind("SUPER + 1", hl.dsp.focus({ workspace = "1", true }))
 hl.bind("SUPER + 2", hl.dsp.focus({ workspace = "2", true }))
