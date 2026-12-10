@@ -4,13 +4,15 @@
 local uwsm = "uwsm app -- "
 
 hl.on("hyprland.start", function()
+  -- TODO: 2026-11-09 22:11 - Nias: Move to systemd unit
   hl.exec_cmd(uwsm .. "awww-daemon")
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
   hl.exec_cmd("systemctl --user start awww-manager")
   hl.exec_cmd("systemctl --user start mpDris2")
   hl.exec_cmd("systemctl --user start udiskie")
   hl.exec_cmd("systemctl --user start hypridle")
-  -- hl.exec_cmd("mako")
+  hl.exec_cmd("systemctl --user start mako")
+  -- hl.exec_cmd(uwsm .. "qs -p ~/Documenti/qs/notification-daemon/")
   hl.exec_cmd("systemctl --user start workspace-watcher")
   hl.exec_cmd("systemctl --user start battery-monitor")
   hl.exec_cmd("systemctl --user start waybar")
