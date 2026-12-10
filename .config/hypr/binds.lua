@@ -16,10 +16,10 @@ hl.bind("SUPER + Z", hl.dsp.exec_cmd("env " .. V_zed))
 hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("hyprpicker | wl-copy"))
 hl.bind("SUPER + X", hl.dsp.exec_cmd(V_taskManager))
 hl.bind(
-	"SUPER + SPACE",
-	hl.dsp.exec_cmd(
-		"hyprctl switchxkblayout all next && notify-send 'Switched Layout:' \"$(hyprctl devices -j | jq -r '.keyboards[] | .active_keymap' | head -n1 | cut -c1-2 | tr 'A-Z' 'a-z')\" -t 1000"
-	)
+  "SUPER + SPACE",
+  hl.dsp.exec_cmd(
+    "hyprctl switchxkblayout all next && notify-send 'Switched Layout:' \"$(hyprctl devices -j | jq -r '.keyboards[] | .active_keymap' | head -n1 | cut -c1-2 | tr 'A-Z' 'a-z')\" -t 1000"
+  )
 )
 -- hl.bind(
 -- 	"XF86SelectiveScreenshot",
@@ -56,30 +56,30 @@ hl.bind("SUPER + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic", t
 
 -- Cycle focus
 hl.bind("SUPER + Tab", function()
-	hl.dispatch(hl.dsp.window.cycle_next(true))
-	hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
+  hl.dispatch(hl.dsp.window.cycle_next(true))
+  hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
 end, { repeating = true })
 
 hl.bind("SUPER + SHIFT + Tab", function()
-	hl.dispatch(hl.dsp.window.cycle_next(false))
-	hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
+  hl.dispatch(hl.dsp.window.cycle_next(false))
+  hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
 end, { repeating = true })
 
 hl.bind("SUPER + CTRL + H", function()
-	hl.dispatch(hl.dsp.focus({ direction = "l" }))
-	hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
+  hl.dispatch(hl.dsp.focus({ direction = "l" }))
+  hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
 end)
 hl.bind("SUPER + CTRL + L", function()
-	hl.dispatch(hl.dsp.focus({ direction = "r" }))
-	hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
+  hl.dispatch(hl.dsp.focus({ direction = "r" }))
+  hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
 end)
 hl.bind("SUPER + CTRL + K", function()
-	hl.dispatch(hl.dsp.focus({ direction = "u" }))
-	hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
+  hl.dispatch(hl.dsp.focus({ direction = "u" }))
+  hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
 end)
 hl.bind("SUPER + CTRL + J", function()
-	hl.dispatch(hl.dsp.focus({ direction = "d" }))
-	hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
+  hl.dispatch(hl.dsp.focus({ direction = "d" }))
+  hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
 end)
 
 -- Resizing
@@ -88,52 +88,52 @@ hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Special keybinds
 hl.bind(
-	"XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ && " .. V_notify .. " vol"),
-	{ locked = true, repeating = true }
+  "XF86AudioRaiseVolume",
+  hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ && " .. V_notify .. " vol"),
+  { locked = true, repeating = true }
 )
 hl.bind(
-	"XF86AudioLowerVolume",
-	hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && " .. V_notify .. " vol"),
-	{ locked = true, repeating = true }
+  "XF86AudioLowerVolume",
+  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && " .. V_notify .. " vol"),
+  { locked = true, repeating = true }
 )
 hl.bind(
-	"XF86AudioMute",
-	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && " .. V_notify .. " vol"),
-	{ locked = true, repeating = true }
+  "XF86AudioMute",
+  hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && " .. V_notify .. " vol"),
+  { locked = true, repeating = true }
 )
 hl.bind(
-	"XF86AudioMicMute",
-	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
-	{ lock = true, repeating = true }
+  "XF86AudioMicMute",
+  hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+  { lock = true, repeating = true }
 )
 hl.bind(
-	"XF86MonBrightnessUp",
-	hl.dsp.exec_cmd("brightnessctl -e2 -n2 set 10%+ && " .. V_notify .. " brightness 0"),
-	{ locked = true, repeating = true }
+  "XF86MonBrightnessUp",
+  hl.dsp.exec_cmd("brightnessctl -e2 -n2 set 10%+ && " .. V_notify .. " brightness 0"),
+  { locked = true, repeating = true }
 )
 hl.bind(
-	"XF86MonBrightnessDown",
-	hl.dsp.exec_cmd("brightnessctl -e2 -n2 set 10%- && " .. V_notify .. " brightness 0"),
-	{ locked = true, repeating = true }
+  "XF86MonBrightnessDown",
+  hl.dsp.exec_cmd("brightnessctl -e2 -n2 set 10%- && " .. V_notify .. " brightness 0"),
+  { locked = true, repeating = true }
 )
 hl.bind(
-	"SUPER + XF86MonBrightnessUp",
-	hl.dsp.exec_cmd(
-		"ddcutil --display=1 setvcp 10 + 10 && echo $(ddcutil --display=1 get 10 2>/dev/null | awk -F'[=,]' '/current value/ {print $2+0}') > ~/.cache/mon-brightness && "
-			.. V_notify
-			.. " brightness 1"
-	),
-	{ locked = true, repeating = true }
+  "SUPER + XF86MonBrightnessUp",
+  hl.dsp.exec_cmd(
+    "ddcutil --display=1 setvcp 10 + 10 && echo $(ddcutil --display=1 get 10 2>/dev/null | awk -F'[=,]' '/current value/ {print $2+0}') > ~/.cache/mon-brightness && "
+    .. V_notify
+    .. " brightness 1"
+  ),
+  { locked = true, repeating = true }
 )
 hl.bind(
-	"SUPER + XF86MonBrightnessDown",
-	hl.dsp.exec_cmd(
-		"ddcutil --display=1 setvcp 10 - 10 && echo $(ddcutil --display=1 get 10 2>/dev/null | awk -F'[=,]' '/current value/ {print $2+0}') > ~/.cache/mon-brightness && "
-			.. V_notify
-			.. " brightness 1"
-	),
-	{ locked = true, repeating = true }
+  "SUPER + XF86MonBrightnessDown",
+  hl.dsp.exec_cmd(
+    "ddcutil --display=1 setvcp 10 - 10 && echo $(ddcutil --display=1 get 10 2>/dev/null | awk -F'[=,]' '/current value/ {print $2+0}') > ~/.cache/mon-brightness && "
+    .. V_notify
+    .. " brightness 1"
+  ),
+  { locked = true, repeating = true }
 )
 hl.bind("XF86Display", hl.dsp.dpms())
 
