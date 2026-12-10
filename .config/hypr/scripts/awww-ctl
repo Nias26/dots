@@ -5,7 +5,7 @@ set -euo pipefail
 PID_FILE="/tmp/awww_manager.pid"
 SYMLINK="/tmp/current_wallpaper"
 WALLPAPER_DIR="$HOME/Immagini/Wallpapers"
-INTERVAL=$((5 * 60))
+INTERVAL=$((10 * 60))
 
 PAUSED=false
 RESET_TIMER=false
