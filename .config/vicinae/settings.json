@@ -39,6 +39,33 @@
       "@HelloImSteven/store.raycast.sips": {
          "enabled": false
       },
+      "@dagimg-dot/store.vicinae.wifi-commander": {
+         "preferences": {
+            "network-cli-tool": "nmcli"
+         }
+      },
+      "@erics118/store.raycast.file-manager": {
+         "preferences": {
+            "startDirectory": "~",
+            "caseSensitive": false,
+            "directoriesFirst": true,
+            "showDots": true,
+            "showHiddenFiles": true,
+            "showFilePermissions": false,
+            "showFileSize": true,
+            "showDeleteActions": true,
+            "standardShortcuts": false,
+            "showiCloudDrive": false,
+            "respectGitignore": false,
+            "respectRayignore": false,
+            "searchByPermissions": false
+         },
+         "entrypoints": {
+            "manage-files": {
+               "alias": "?"
+            }
+         }
+      },
       "applications": {
          "preferences": {
             "paths": [
@@ -860,8 +887,9 @@
       "system": {
          "entrypoints": {
             "run": {
+               "alias": "!",
                "preferences": {
-                  "default-action": "run-in-terminal"
+                  "default-action": "run"
                }
             }
          }
