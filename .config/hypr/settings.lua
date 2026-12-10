@@ -14,8 +14,8 @@ hl.monitor({
 	scale = "auto",
 })
 
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto", mirror = "eDP-1" })
--- hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto"})
+-- hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto", mirror = "eDP-1" })
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto"})
 
 hl.workspace_rule({ workspace = "1", monitor = "HDMI-A-1", default = true })
 hl.workspace_rule({ workspace = "2", monitor = "HDMI-A-1" })
@@ -31,8 +31,6 @@ hl.workspace_rule({ workspace = "special:magic", monitor = "HDMI-A-1" })
 
 local notified = {}
 hl.on("window.urgent", function(win)
-	-- hl.exec_cmd(string.format("notify-send -u critical '🚨 %s' '%s'", win.class or "Unknown", win.title or ""))
-	-- hl.dsp.focus({ urgent_or_last = true })
 	if not win or not win.workspace then
 		return
 	end
@@ -120,7 +118,6 @@ hl.config({
 			size = 3,
 			passes = 3,
 			ignore_opacity = true,
-			new_optimizations = true,
 			xray = true,
 			popups = true,
 		},
