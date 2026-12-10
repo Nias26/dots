@@ -111,8 +111,7 @@ hl.config({
 -- Decoration
 hl.config({
 	decoration = {
-		rounding = 5,
-		rounding_power = 2,
+		rounding = 0,
 		blur = {
 			enabled = true,
 			size = 3,
