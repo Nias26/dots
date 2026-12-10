@@ -1,0 +1,10 @@
+[Unit]
+Description=MariaDB database server
+Documentation=man:mariadbd(8)
+Documentation=https://mariadb.com/docs/server/server-management/starting-and-stopping-mariadb/systemd
+After=network.target
+
+[Service]
+Type=notify
+User=Nias
+ExecStart=/usr/bin/mariadbd --no-defaults --basedir=/usr --datadir="/home/Nias/Documenti/db" --socket="/home/Nias/.local/run/mariadb.sock" --pid-file="/home/Nias/.local/run/mariadb.pid" --bind-address=0.0.0.0 --port=3306
