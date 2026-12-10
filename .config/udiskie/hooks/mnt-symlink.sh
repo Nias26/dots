@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 DEBUG=1
+NOTIFY=0
 
 USER_HOME="/home/Nias"
 TARGET_DIR="$USER_HOME/mnt"
@@ -61,7 +62,7 @@ case "$EVENT" in
 
       if ln -s -- "$MOUNTPOINT" "$LINK"; then
         echo "Linked $LABEL -> $LINK"
-        notify-send "Linked $LABEL" "at $LINK" 2>/dev/null || true
+        [ "$NOTIFY" -eq 1 ] && notify-send "Linked $LABEL" "at $LINK" 2>/dev/null || true
 
         if [ -n "$DEV_PATH" ] && [ "$DEV_PATH" != "None" ]; then
           sed -i "\|^$DEV_PATH\t|d" "$MAP_FILE" 2>/dev/null || true
@@ -90,7 +91,7 @@ case "$EVENT" in
       case "$FOUND_LINK" in
         "$TARGET_DIR"/*)
           rm -f -- "$FOUND_LINK" && echo "Removed link $FOUND_LINK"
-          notify-send "Unlinked $(basename "$FOUND_LINK")" 2>/dev/null || true
+          [ "$NOTIFY" -eq 1 ] && notify-send "Unlinked $(basename "$FOUND_LINK")" 2>/dev/null || true
           ;;
         *)
           if [ "$DEBUG" -eq 1 ]; then echo "Refusing to remove non-target link: $FOUND_LINK"; fi
