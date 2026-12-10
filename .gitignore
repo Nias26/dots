@@ -1,8 +1,2 @@
 .config/lazygit/state.yml
 .config/easyeffects/db/
-./.config/wireshark/decode_as_entries
-./.config/wireshark/dfilter_buttons
-./.config/wireshark/extcap.cfg
-./.config/wireshark/recent
-./.config/wireshark/recent_common
-./.config/wireshark/language
