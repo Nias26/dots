@@ -167,12 +167,8 @@ hl.bind(
 hl.bind("XF86Display", hl.dsp.dpms())
 
 -- Window Submap
-hl.bind("SUPER + W", hl.dsp.submap("window"))
-hl.define_submap("window", function()
-	hl.bind("L", hl.dsp.window.resize({ x = 20, y = 0, relative = true }), { repeating = true })
-	hl.bind("H", hl.dsp.window.resize({ x = -20, y = 0, relative = true }), { repeating = true })
-	hl.bind("J", hl.dsp.window.resize({ x = 0, y = 20, relative = true }), { repeating = true })
-	hl.bind("K", hl.dsp.window.resize({ x = 0, y = -20, relative = true }), { repeating = true })
-	hl.bind("ESCAPE", hl.dsp.submap("reset"))
-	hl.bind("SUPER + W", hl.dsp.submap("reset"))
-end)
+-- TODO: 2026-11-08 11:56 - Nias: would be cool to have `|`, `_` and `=` too...
+hl.bind("SUPER + SHIFT + PERIOD", hl.dsp.window.resize({ x = 20, y = 0, relative = true }), { repeating = true })
+hl.bind("SUPER + SHIFT + COMMA", hl.dsp.window.resize({ x = -20, y = 0, relative = true }), { repeating = true })
+hl.bind("SUPER + SHIFT + EQUAL", hl.dsp.window.resize({ x = 0, y = 20, relative = true }), { repeating = true })
+hl.bind("SUPER + SHIFT + MINUS", hl.dsp.window.resize({ x = 0, y = -20, relative = true }), { repeating = true })
