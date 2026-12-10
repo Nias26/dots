@@ -151,6 +151,8 @@ alias venv="source .venv/bin/activate"
 # alias check_duplicates="find . -type f -exec md5sum {} + | sort | uniq -w32 -dD"
 alias meteo="curl -sS v2d.wttr.in/\$(curl -sS ipinfo.io/json | jq -r '.loc')"
 alias lsblk="lsblk -o NAME,MAJ:MIN,RM,SIZE,RO,TYPE,FSTYPE,MOUNTPOINTS "
+alias db-connect="mariadb -S $HOME/.local/run/mariadb.sock"
+alias db-connect-root="sudo mariadb -S $HOME/.local/run/mariadb.sock"
 
 # Set Personal Bindkeys
 bindkey "^[[1~" beginning-of-line # HOME
@@ -161,12 +163,15 @@ bindkey '^P' up-line-or-beginning-search
 bindkey '^N' down-line-or-beginning-search
 
 # Theme Settings
+HL_CONTENT_SOURCE[DEVENV]='[ -n "$DEVENV_ROOT" ] && echo "(devenv)"' # check for $DEVENV_ROOT
+HL_CONTENT_TEMPLATE[DEVENV]='%{$green%}...'
+HL_LAYOUT_TEMPLATE[DEVENV]=' ...'
 HL_GIT_COUNT_MODE='auto'
 HL_PROMPT='%{$black%}╰%{$yellow%}λ '
 HL_GIT_SEP_SYMBOL='|'
 HL_LAYOUT_TEMPLATE[_PRE]='%{$reset_color%}%{$black%}╭'
 HL_LAYOUT_TEMPLATE[PATH]='...'
-HL_LAYOUT_ORDER=(_PRE PATH VENV _SPACER BRANCH STATUS _POST)
+HL_LAYOUT_ORDER=(_PRE PATH VENV DEVENV _SPACER BRANCH STATUS _POST)
 HL_SEP_MODE='off'
 HL_ERR_MODE='detail'
 # HL_CLOCK_MODE='on'
