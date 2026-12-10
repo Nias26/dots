@@ -63,3 +63,6 @@ export SAL_USE_VCLPLUGIN=qt6
 
 # nnn
 export NNN_PLUG='f:finder;o:fzopen;p:mocq;d:diffs;t:nmount;v:imgview'
+
+# MariaDB
+export MYSQL_PS1=$'\001\e[32m\002''[\u@\h]'$'\001\e[0m\002'' '$'\001\e[33m\002''(\d)'$'\001\e[0m\002'' '$'\001\e[36m\002''> '$'\001\e[0m\002'
