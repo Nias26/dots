@@ -24,9 +24,9 @@ export LANG=it_IT.UTF-8
 
 # Preferred editor for local and remote sessions
 if [[ -n $SSH_CONNECTION ]]; then
-	export EDITOR=$NVIM_BIN
-else
 	export EDITOR=/usr/bin/vim
+else
+	export EDITOR=$NVIM_BIN
 fi
 
 # Diffprog
